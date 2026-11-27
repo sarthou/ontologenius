@@ -11,8 +11,8 @@ namespace ontologenius {
 
   void GraphOwlWriter::writeBranchStart(const std::string& value) const
   {
-    writeString("<!-- " + ns_ + "#" + value + " -->\n\n", 1);
-    writeString("<" + key_ + " rdf:about=\"" + ns_ + "#" + value + "\">\n", 1);
+    writeString("<!-- " + ns_->iri(value) + " -->\n\n", 1);
+    writeString("<" + key_ + " rdf:about=\"" + ns_->iri(value) + "\">\n", 1);
   }
 
   void GraphOwlWriter::writeBranchEnd() const
@@ -22,7 +22,7 @@ namespace ontologenius {
 
   std::string GraphOwlWriter::getRdfResource(const std::string& value) const
   {
-    return "rdf:resource=\"" + ns_ + "#" + value + "\"";
+    return "rdf:resource=\"" + ns_->iri(value) + "\"";
   }
 
   std::string GraphOwlWriter::getRdfDatatype(LiteralType* type)

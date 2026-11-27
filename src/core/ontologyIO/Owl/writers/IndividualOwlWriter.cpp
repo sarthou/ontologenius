@@ -14,7 +14,7 @@ namespace ontologenius {
 
   IndividualOwlWriter::IndividualOwlWriter(IndividualGraph* individual_graph,
                                            FILE* file,
-                                           const std::string& ns) : GraphOwlWriter(file, ns, "owl:NamedIndividual"),
+                                           OwlNamespaceContext* ns) : GraphOwlWriter(file, ns, "owl:NamedIndividual"),
                                                                     individual_graph_(individual_graph)
   {}
 
@@ -28,14 +28,18 @@ namespace ontologenius {
                 return a->value() < b->value();
               });
     for(auto* individual : individuals)
-      writeIndividual(individual);
+      if(ns_->selected(individual))
+        writeIndividual(individual);
   }
 
   void IndividualOwlWriter::writeGeneralAxioms()
   {
     const std::shared_lock<std::shared_timed_mutex> lock(individual_graph_->mutex_);
 
-    std::vector<IndividualBranch*> individuals = individual_graph_->get();
+    std::vector<IndividualBranch*> individuals;
+    for(auto* individual : individual_graph_->get())
+      if(ns_->selected(individual))
+        individuals.push_back(individual);
     writeDistincts(individuals);
   }
 
@@ -60,14 +64,14 @@ namespace ontologenius {
   {
     for(auto& mother : branch->is_a_)
       if(mother.inferred == false)
-        writeString("<rdf:type" + getProba(mother) + " rdf:resource=\"" + ns_ + "#" + mother.elem->value() + "\"/>\n", 2);
+        writeString("<rdf:type" + getProba(mother) + " rdf:resource=\"" + ns_->iri(mother.elem->value()) + "\"/>\n", 2);
   }
 
   void IndividualOwlWriter::writeObjectProperties(IndividualBranch* branch)
   {
     for(const IndivObjectRelationElement& relation : branch->object_relations_)
       if(relation.inferred == false)
-        writeString("<onto:" + relation.first->value() + getProba(relation) + " rdf:resource=\"" + ns_ + "#" + relation.second->value() + "\"/>\n", 2);
+        writeString("<onto:" + relation.first->value() + getProba(relation) + " rdf:resource=\"" + ns_->iri(relation.second->value()) + "\"/>\n", 2);
   }
 
   void IndividualOwlWriter::writeDataProperties(IndividualBranch* branch)
@@ -113,9 +117,7 @@ namespace ontologenius {
           for(const auto& distinct : distincts_current)
           {
             distincts_done.push_back(distinct);
-            tmp += "             <rdf:Description rdf:about=\"" + ns_ + "#" +
-                   distinct +
-                   "\"/>\n";
+            tmp += "             <rdf:Description rdf:about=\"" + ns_->iri(distinct) + "\"/>\n";
           }
 
           tmp += "        </owl:distinctMembers>\n";

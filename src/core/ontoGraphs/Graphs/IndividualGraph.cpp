@@ -1899,6 +1899,7 @@ namespace ontologenius {
         class_branch->data_relations_.emplace_back(data_relation.first, data_relation.second, data_relation.probability);
       class_branch->dictionary_ = std::move(indiv->dictionary_);
       class_branch->steady_dictionary_ = std::move(indiv->steady_dictionary_);
+      class_branch->namespaces_ = indiv->namespaces_;
 
       graphs_->classes_.container_.insert(class_branch);
       graphs_->classes_.all_branchs_.push_back(class_branch);
@@ -2937,6 +2938,7 @@ namespace ontologenius {
 
     new_branch->dictionary_ = old_branch->dictionary_;
     new_branch->steady_dictionary_ = old_branch->steady_dictionary_;
+    new_branch->namespaces_ = old_branch->namespaces_;
     new_branch->comments_ = old_branch->comments_;
 
     for(const auto& is_a : old_branch->is_a_)

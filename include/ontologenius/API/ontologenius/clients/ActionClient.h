@@ -24,8 +24,10 @@ namespace onto {
     bool close();
     /// @brief Saves the current ontology in an absolute path.
     /// @param path is the path where the ontology will be saved. It must be of the form: my/path/to/ontology.owl
+    /// @param ns_option (optional) is either a namespace, to save only the concepts of this namespace, or "split",
+    /// to save one file per namespace (named after path) with the proper imports. By default, all the concepts are saved in path.
     /// @return Returns false if the service call fails.
-    bool save(const std::string& path);
+    bool save(const std::string& path, const std::string& ns_option = "");
     /// @brief Exports the current modification tree in an absolute path.
     /// This function has no effect on non copied ontologies.
     /// @param path is the path where the modification tree will be saved. It must be of the form: my/path/to/file.xml

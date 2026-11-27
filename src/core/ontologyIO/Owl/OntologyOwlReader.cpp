@@ -126,6 +126,7 @@ namespace ontologenius {
     }
     else
     {
+      setDocumentNamespace(rdf);
       if(display_)
       {
         std::cout << name << std::endl;
@@ -183,6 +184,7 @@ namespace ontologenius {
     }
     else
     {
+      setDocumentNamespace(rdf);
       if(display_)
       {
         std::cout << name << std::endl;
@@ -198,6 +200,38 @@ namespace ontologenius {
         std::cout << "└── " << nb_loaded_elem_ << " readed ! " << std::endl;
       return NO_ERROR;
     }
+  }
+
+  void OntologyOwlReader::setDocumentNamespace(tinyxml2::XMLElement* rdf)
+  {
+    document_ns_.clear();
+    const char* base = rdf->Attribute("xml:base");
+    if(base == nullptr)
+    {
+      const auto* ontology_elem = rdf->FirstChildElement("owl:Ontology");
+      if(ontology_elem != nullptr)
+        base = ontology_elem->Attribute("rdf:about");
+    }
+    if(base != nullptr)
+      document_ns_ = trimNamespace(base);
+  }
+
+  std::string OntologyOwlReader::getNamespace(tinyxml2::XMLElement* elem) const
+  {
+    const char* about = elem->Attribute("rdf:about");
+    if(about != nullptr)
+    {
+      const std::string uri(about);
+      return (uri.find('#') != std::string::npos) ? trimNamespace(uri.substr(0, uri.find('#'))) : document_ns_;
+    }
+    return document_ns_;
+  }
+
+  std::string OntologyOwlReader::trimNamespace(std::string ns)
+  {
+    while(!ns.empty() && (ns.back() == '#' || ns.back() == '/'))
+      ns.pop_back();
+    return ns;
   }
 
   void OntologyOwlReader::readClass(tinyxml2::XMLElement* elem)
@@ -270,6 +304,7 @@ namespace ontologenius {
     }
 
     graphs_->classes_.add(node_name, class_descriptor);
+    addNamespace(graphs_->classes_, node_name, getNamespace(elem));
     nb_loaded_elem_++;
   }
 
@@ -315,6 +350,7 @@ namespace ontologenius {
       }
     }
     graphs_->individuals_.add(node_name, individual_descriptor);
+    addNamespace(graphs_->individuals_, node_name, getNamespace(elem));
     nb_loaded_elem_++;
   }
 
@@ -438,6 +474,7 @@ namespace ontologenius {
     }
 
     graphs_->object_properties_.add(node_name, property_vector);
+    addNamespace(graphs_->object_properties_, node_name, getNamespace(elem));
     nb_loaded_elem_++;
   }
 
@@ -473,6 +510,7 @@ namespace ontologenius {
     }
 
     graphs_->data_properties_.add(node_name, property_vector);
+    addNamespace(graphs_->data_properties_, node_name, getNamespace(elem));
     nb_loaded_elem_++;
   }
 
@@ -523,7 +561,10 @@ namespace ontologenius {
 
       graphs_->object_properties_.add(node_name, object_property_vector);
       // if no data property is found, the annotation will be setted as an object property by default
+      addNamespace(graphs_->object_properties_, node_name, getNamespace(elem));
     }
+    else
+      addNamespace(graphs_->data_properties_, node_name, getNamespace(elem));
 
     nb_loaded_elem_++;
   }

@@ -26,7 +26,7 @@ namespace ontologenius {
     ClassExpressionDescriptor_t(const ClassExpressionDescriptor_t& other) = delete;
     ~ClassExpressionDescriptor_t()
     {
-      for(auto* sub_expression : sub_expressions)
+      for(auto const* sub_expression : sub_expressions)
         delete sub_expression;
     }
 
@@ -80,7 +80,7 @@ namespace ontologenius {
       else if(type == ClassExpressionType_e::class_expression_one_of) // Type 2
       {
         std::string list_string;
-        for(auto* expression : sub_expressions)
+        for(auto const* expression : sub_expressions)
           list_string += (list_string.empty() ? "" : ", ") + expression->toString();
         return "oneOf (" + list_string + ")";
       }
@@ -93,7 +93,7 @@ namespace ontologenius {
       else // types 4-5
       {
         std::string list_string;
-        for(auto* expression : sub_expressions)
+        for(auto const* expression : sub_expressions)
         {
           if(list_string.empty() == false)
           {
@@ -116,7 +116,7 @@ namespace ontologenius {
     EquivalentClassDescriptor_t(const EquivalentClassDescriptor_t& other) = delete;
     ~EquivalentClassDescriptor_t()
     {
-      for(auto* expression_member : expression_members)
+      for(auto const* expression_member : expression_members)
         delete expression_member;
     }
 

@@ -190,6 +190,7 @@ add_onto_library(ontologenius_OntologyIO_lib
   src/core/ontologyIO/Owl/OntologyOwlWriter.cpp
   src/core/ontologyIO/Owl/writers/AnonymousClassOwlWriter.cpp
   src/core/ontologyIO/Owl/writers/GraphOwlWriter.cpp
+  src/core/ontologyIO/Owl/writers/OwlNamespaceContext.cpp
   src/core/ontologyIO/Owl/writers/ClassOwlWriter.cpp
   src/core/ontologyIO/Owl/writers/ObjectPropertiesOwlWriter.cpp
   src/core/ontologyIO/Owl/writers/DataPropertiesOwlWriter.cpp

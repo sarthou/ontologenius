@@ -13,7 +13,7 @@ namespace ontologenius {
   class PropertiesOwlWriter : public GraphOwlWriter
   {
   public:
-    PropertiesOwlWriter(FILE* file, const std::string& ns, const std::string& key) : GraphOwlWriter(file, ns, key) {}
+    PropertiesOwlWriter(FILE* file, OwlNamespaceContext* ns, const std::string& key) : GraphOwlWriter(file, ns, key) {}
     ~PropertiesOwlWriter() = default;
 
   protected:
@@ -29,8 +29,7 @@ namespace ontologenius {
       {
         std::string tmp = "        <owl:disjointWith" +
                           getProba(disjoint) +
-                          " rdf:resource=\"" + ns_ + "#" +
-                          disjoint.elem->value() + "\"/>\n\r";
+                          " rdf:resource=\"" + ns_->iri(disjoint.elem->value()) + "\"/>\n\r";
         writeString(tmp);
       }
   }

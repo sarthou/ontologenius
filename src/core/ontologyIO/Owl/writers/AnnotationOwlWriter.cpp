@@ -17,7 +17,7 @@ namespace ontologenius {
   AnnotationOwlWriter::AnnotationOwlWriter(ObjectPropertyGraph* object_property_graph,
                                            DataPropertyGraph* data_property_graph,
                                            FILE* file,
-                                           const std::string& ns) : GraphOwlWriter(file, ns, "owl:AnnotationProperty"),
+                                           OwlNamespaceContext* ns) : GraphOwlWriter(file, ns, "owl:AnnotationProperty"),
                                                                     object_property_graph_(object_property_graph),
                                                                     data_property_graph_(data_property_graph)
   {}
@@ -29,7 +29,7 @@ namespace ontologenius {
 
       const std::vector<ObjectPropertyBranch*> properties = object_property_graph_->get();
       for(auto* property : properties)
-        if(property->annotation_usage_)
+        if(property->annotation_usage_ && ns_->selected(property))
           writeAnnotation(property);
     }
 
@@ -38,7 +38,7 @@ namespace ontologenius {
 
       const std::vector<DataPropertyBranch*> properties = data_property_graph_->get();
       for(auto* property : properties)
-        if(property->annotation_usage_)
+        if(property->annotation_usage_ && ns_->selected(property))
           writeAnnotation(property);
     }
   }

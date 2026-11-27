@@ -120,7 +120,7 @@ namespace ontologenius {
 
     void removeFromDictionary(std::map<std::string, std::vector<std::string>>& dictionary, const std::string& lang, const std::string& word)
     {
-      if(dictionary.find(lang) != dictionary.end())
+      if(dictionary.contains(lang))
       {
         for(size_t i = 0; i < dictionary[lang].size();)
           if(dictionary[lang][i] == word)

@@ -16,7 +16,7 @@ namespace ontologenius {
     AnnotationOwlWriter(ObjectPropertyGraph* object_property_graph,
                         DataPropertyGraph* data_property_graph,
                         FILE* file,
-                        const std::string& ns);
+                        OwlNamespaceContext* ns);
 
     void write();
 

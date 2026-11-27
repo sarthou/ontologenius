@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -50,6 +51,8 @@ namespace ontologenius {
 
     Dictionary dictionary_;
     Dictionary steady_dictionary_;
+    // Namespaces in which the concept has been declared. Empty means the default namespace.
+    std::set<std::string> namespaces_;
     std::map<std::string, std::vector<std::string>> comments_;
 
     template<typename C>

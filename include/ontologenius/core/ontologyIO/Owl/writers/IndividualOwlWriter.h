@@ -15,7 +15,7 @@ namespace ontologenius {
   class IndividualOwlWriter : public GraphOwlWriter
   {
   public:
-    IndividualOwlWriter(IndividualGraph* individual_graph, FILE* file, const std::string& ns);
+    IndividualOwlWriter(IndividualGraph* individual_graph, FILE* file, OwlNamespaceContext* ns);
     ~IndividualOwlWriter() = default;
 
     void write();

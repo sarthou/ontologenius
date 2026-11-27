@@ -57,6 +57,19 @@ namespace ontologenius {
      *************************/
 
     std::unordered_map<std::string, std::string> card_map_;
+    std::string document_ns_;
+
+    void setDocumentNamespace(tinyxml2::XMLElement* rdf);
+    std::string getNamespace(tinyxml2::XMLElement* elem) const;
+    static std::string trimNamespace(std::string ns);
+
+    template<typename G>
+    void addNamespace(G& graph, const std::string& name, const std::string& ns)
+    {
+      auto* branch = graph.findBranch(name);
+      if(branch != nullptr && !ns.empty())
+        branch->namespaces_.insert(ns);
+    }
 
     ClassExpressionDescriptor_t* readEquivalentClass(tinyxml2::XMLElement* elem, bool force_datatype = false, bool is_instanciated = false, bool take_child = true);
     void readEquivalentClass(tinyxml2::XMLElement* elem, ClassExpressionDescriptor_t* class_expression);

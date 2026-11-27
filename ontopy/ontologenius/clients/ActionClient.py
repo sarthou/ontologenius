@@ -27,12 +27,14 @@ class ActionClient(ClientBase):
         else:
             return self.error_code == 0
 
-    def save(self, path):
+    def save(self, path, namespace=""):
         """Saves the current ontology in the absolute path(str) path.
            The path(str) parameter must be of the form: my/path/to/ontology.owl
+           The optional namespace(str) parameter is either a namespace, to save only the concepts of this namespace,
+           or "split", to save one file per namespace (named after path) with the proper imports.
            Returns False if the service call fails.
         """
-        return self.callNR("save", path)
+        return self.callNR("save", path if not namespace else path + "|" + namespace)
 
     def export(self, path):
         """Exports the current modification tree in the absolute path(str) path.

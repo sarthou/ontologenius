@@ -35,6 +35,7 @@ namespace ontologenius {
                                                         display_(true)
   {
     onto_->setDisplay(display_);
+    onto_->setInstanceName(name_);
     reasoners_.link(onto_);
     feeder_.link(onto_);
     subscriber_.link(onto_);
@@ -56,6 +57,7 @@ namespace ontologenius {
   {
     other.lock();
     onto_->setDisplay(display_);
+    onto_->setInstanceName(name_);
     other.release();
 
     reasoners_.link(onto_);
@@ -240,8 +242,15 @@ namespace ontologenius {
         res->code = onto_->readFromFile(req->param);
         break;
       case "save"_act:
-        onto_->save(req->param);
+      {
+        // param is of the form: path[|namespace or split]
+        const size_t sep = req->param.find('|');
+        if(sep == std::string::npos)
+          onto_->save(req->param);
+        else
+          onto_->save(req->param.substr(0, sep), req->param.substr(sep + 1));
         break;
+      }
       case "export"_act:
         feeder_.exportToXml(req->param);
         break;
@@ -255,6 +264,7 @@ namespace ontologenius {
         delete onto_;
         onto_ = new Ontology();
         onto_->setDisplay(display_);
+        onto_->setInstanceName(name_);
         reasoners_.link(onto_);
         feeder_.link(onto_);
         subscriber_.link(onto_);
@@ -272,6 +282,7 @@ namespace ontologenius {
         delete onto_;
         onto_ = new Ontology();
         onto_->setDisplay(display_);
+        onto_->setInstanceName(name_);
         reasoners_.link(onto_);
         feeder_.link(onto_);
         subscriber_.link(onto_);

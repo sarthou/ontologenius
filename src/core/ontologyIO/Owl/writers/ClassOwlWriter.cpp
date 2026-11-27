@@ -19,7 +19,7 @@ namespace ontologenius {
 
   ClassOwlWriter::ClassOwlWriter(ClassGraph* class_graph,
                                  FILE* file,
-                                 const std::string& ns) : AnonymousClassOwlWriter("owl:Class", file, ns),
+                                 OwlNamespaceContext* ns) : AnonymousClassOwlWriter("owl:Class", file, ns),
                                                           class_graph_(class_graph)
   {}
 
@@ -34,14 +34,18 @@ namespace ontologenius {
               });
 
     for(auto* classe : classes)
-      writeClass(classe);
+      if(ns_->selected(classe))
+        writeClass(classe);
   }
 
   void ClassOwlWriter::writeGeneralAxioms()
   {
     const std::shared_lock<std::shared_timed_mutex> lock(class_graph_->mutex_);
 
-    std::vector<ClassBranch*> classes = class_graph_->get();
+    std::vector<ClassBranch*> classes;
+    for(auto* classe : class_graph_->get())
+      if(ns_->selected(classe))
+        classes.push_back(classe);
     writeDisjointWith(classes);
   }
 
@@ -153,9 +157,7 @@ namespace ontologenius {
 
       for(const auto& disj : disjoints_set)
       {
-        tmp += "             <rdf:Description rdf:about=\"" + ns_ + "#" +
-               disj->value() +
-               "\"/>\n";
+        tmp += "             <rdf:Description rdf:about=\"" + ns_->iri(disj->value()) + "\"/>\n";
       }
 
       tmp += "        </owl:members>\n";

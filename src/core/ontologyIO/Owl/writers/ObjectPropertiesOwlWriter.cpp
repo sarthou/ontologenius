@@ -13,7 +13,7 @@ namespace ontologenius {
 
   ObjectPropertiesOwlWriter::ObjectPropertiesOwlWriter(ObjectPropertyGraph* property_graph,
                                                        FILE* file,
-                                                       const std::string& ns) : PropertiesOwlWriter(file, ns, "owl:ObjectProperty"),
+                                                       OwlNamespaceContext* ns) : PropertiesOwlWriter(file, ns, "owl:ObjectProperty"),
                                                                                 property_graph_(property_graph)
   {}
 
@@ -28,7 +28,8 @@ namespace ontologenius {
               });
 
     for(auto* property : properties)
-      writeProperty(property);
+      if(ns_->selected(property))
+        writeProperty(property);
   }
 
   void ObjectPropertiesOwlWriter::writeProperty(ObjectPropertyBranch* branch)
@@ -69,9 +70,7 @@ namespace ontologenius {
 
       for(auto& link : chain)
       {
-        tmp += "            <rdf:Description rdf:about=\"" + ns_ + "#" +
-               link +
-               "\"/>\n";
+        tmp += "            <rdf:Description rdf:about=\"" + ns_->iri(link) + "\"/>\n";
       }
 
       tmp += "        </owl:propertyChainAxiom>\n";

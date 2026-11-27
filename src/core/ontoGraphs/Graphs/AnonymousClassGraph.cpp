@@ -370,6 +370,7 @@ namespace ontologenius {
 
     new_branch->dictionary_ = old_branch->dictionary_;
     new_branch->steady_dictionary_ = old_branch->steady_dictionary_;
+    new_branch->namespaces_ = old_branch->namespaces_;
 
     new_branch->is_equivalence_ = old_branch->is_equivalence_;
 

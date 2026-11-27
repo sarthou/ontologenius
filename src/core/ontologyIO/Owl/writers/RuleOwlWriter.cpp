@@ -16,12 +16,16 @@ namespace ontologenius {
 
   RuleOwlWriter::RuleOwlWriter(RuleGraph* rule_graph,
                                FILE* file,
-                               const std::string& ns) : AnonymousClassOwlWriter("", file, ns),
+                               OwlNamespaceContext* ns) : AnonymousClassOwlWriter("", file, ns),
                                                         rule_graph_(rule_graph)
   {}
 
   void RuleOwlWriter::write()
   {
+    // rules do not belong to a namespace, they are written with the default one
+    if(!ns_->defaultSelected())
+      return;
+
     const std::shared_lock<std::shared_timed_mutex> lock(rule_graph_->mutex_);
 
     const std::vector<RuleBranch*> rules = rule_graph_->get();

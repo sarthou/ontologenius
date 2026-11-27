@@ -21,7 +21,11 @@ namespace ontologenius {
     int readFromUri(const std::string& uri);
     int readFromFile(const std::string& file_name);
     bool preload(const std::string& file_name);
-    void save(const std::string& file_name = "");
+    /// @param ns_option empty to write everything in one file, "split" to write one file per namespace,
+    /// or a namespace to write only its concepts.
+    void save(const std::string& file_name = "", const std::string& ns_option = "");
+    /// @brief Sets the instance name used to build the default namespace of the concepts without namespace.
+    void setInstanceName(const std::string& name);
 
     bool isInit(bool print = true) const;
     void setLanguage(const std::string& language);

@@ -14,7 +14,7 @@ namespace ontologenius {
   class ObjectPropertiesOwlWriter : public PropertiesOwlWriter<ObjectPropertyBranch>
   {
   public:
-    ObjectPropertiesOwlWriter(ObjectPropertyGraph* property_graph, FILE* file, const std::string& ns);
+    ObjectPropertiesOwlWriter(ObjectPropertyGraph* property_graph, FILE* file, OwlNamespaceContext* ns);
     ~ObjectPropertiesOwlWriter() = default;
 
     void write();

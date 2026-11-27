@@ -16,7 +16,7 @@ namespace ontologenius {
   class AnonymousClassOwlWriter : protected GraphOwlWriter
   {
   public:
-    AnonymousClassOwlWriter(const std::string& key, FILE* file, const std::string& ns) : GraphOwlWriter(file, ns, key) {}
+    AnonymousClassOwlWriter(const std::string& key, FILE* file, OwlNamespaceContext* ns) : GraphOwlWriter(file, ns, key) {}
     ~AnonymousClassOwlWriter() = default;
 
     void writeClassExpression(ClassExpression* ano_elem, size_t level, bool datatype = false);

@@ -8,6 +8,7 @@
 #include "ontologenius/core/ontoGraphs/Branchs/Elements.h"
 #include "ontologenius/core/ontoGraphs/Branchs/LiteralNode.h"
 #include "ontologenius/core/ontoGraphs/Branchs/ValuedNode.h"
+#include "ontologenius/core/ontologyIO/Owl/writers/OwlNamespaceContext.h"
 
 namespace ontologenius {
 
@@ -15,14 +16,14 @@ namespace ontologenius {
   {
   public:
     GraphOwlWriter(FILE* file,
-                  const std::string& ns,
+                  OwlNamespaceContext* ns,
                   const std::string& key) : file_(file),
                                             ns_(ns),
                                             key_(key) {}
     ~GraphOwlWriter() = default;
 
     FILE* file_;
-    std::string ns_;
+    OwlNamespaceContext* ns_;
     std::string key_;
 
     void writeBranchStart(const std::string& value) const;

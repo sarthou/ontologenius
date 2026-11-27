@@ -13,7 +13,7 @@ namespace ontologenius {
 
   DataPropertiesOwlWriter::DataPropertiesOwlWriter(DataPropertyGraph* property_graph,
                                                    FILE* file,
-                                                   const std::string& ns) : PropertiesOwlWriter(file, ns, "owl:DatatypeProperty"),
+                                                   OwlNamespaceContext* ns) : PropertiesOwlWriter(file, ns, "owl:DatatypeProperty"),
                                                                             property_graph_(property_graph)
   {}
 
@@ -28,7 +28,8 @@ namespace ontologenius {
               });
 
     for(auto* property : properties)
-      writeProperty(property);
+      if(ns_->selected(property))
+        writeProperty(property);
   }
 
   void DataPropertiesOwlWriter::writeProperty(DataPropertyBranch* branch)

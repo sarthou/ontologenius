@@ -44,44 +44,36 @@ namespace ontologenius {
 
   void AnonymousClassOwlWriter::writeIdentifier(ClassExpression* ano_elem, size_t level)
   {
-    std::string ns = ns_;
-    std::string value;
+    std::string iri;
     if(ano_elem->individual_involved_ != nullptr)
-      value = ano_elem->individual_involved_->value();
+      iri = ns_->iri(ano_elem->individual_involved_->value());
     else if(ano_elem->class_involved_ != nullptr)
-      value = ano_elem->class_involved_->value();
+      iri = ns_->iri(ano_elem->class_involved_->value());
     else if(ano_elem->datatype_involved_ != nullptr)
-    {
-      ns = ano_elem->datatype_involved_->getNamespace();
-      value = ano_elem->datatype_involved_->value();
-    }
+      iri = ano_elem->datatype_involved_->getNamespace() + "#" + ano_elem->datatype_involved_->value();
     else
       std::cout << "trying to write description of unplanned type" << std::endl;
 
-    writeString("<rdf:Description rdf:about=\"" + ns + "#" + value + "\"/>\n", level);
+    writeString("<rdf:Description rdf:about=\"" + iri + "\"/>\n", level);
   }
 
   void AnonymousClassOwlWriter::writeRdfResource(ClassExpression* ano_elem, const std::string& key, size_t level)
   {
-    std::string ns = ns_;
-    std::string value;
+    std::string iri;
     if(ano_elem->individual_involved_ != nullptr)
-      value = ano_elem->individual_involved_->value();
+      iri = ns_->iri(ano_elem->individual_involved_->value());
     else if(ano_elem->class_involved_ != nullptr)
-      value = ano_elem->class_involved_->value();
+      iri = ns_->iri(ano_elem->class_involved_->value());
     else if(ano_elem->datatype_involved_ != nullptr)
-    {
-      ns = ano_elem->datatype_involved_->getNamespace();
-      value = ano_elem->datatype_involved_->value();
-    }
+      iri = ano_elem->datatype_involved_->getNamespace() + "#" + ano_elem->datatype_involved_->value();
     else if(ano_elem->data_property_involved_ != nullptr)
-      value = ano_elem->data_property_involved_->value();
+      iri = ns_->iri(ano_elem->data_property_involved_->value());
     else if(ano_elem->object_property_involved_ != nullptr)
-      value = ano_elem->object_property_involved_->value();
+      iri = ns_->iri(ano_elem->object_property_involved_->value());
     else
       std::cout << "trying to write rdf resource of unplanned type" << std::endl;
 
-    writeString("<" + key + " rdf:resource=\"" + ns + "#" + value + "\"/>\n", level);
+    writeString("<" + key + " rdf:resource=\"" + iri + "\"/>\n", level);
   }
 
   void AnonymousClassOwlWriter::writeCollection(ClassExpression* ano_elem, const std::string& key, size_t level, bool is_data_prop)

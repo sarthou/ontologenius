@@ -19,7 +19,7 @@ namespace ontologenius {
   class RuleOwlWriter : private AnonymousClassOwlWriter
   {
   public:
-    RuleOwlWriter(RuleGraph* rule_graph, FILE* file, const std::string& ns);
+    RuleOwlWriter(RuleGraph* rule_graph, FILE* file, OwlNamespaceContext* ns);
     ~RuleOwlWriter() = default;
 
     void write();

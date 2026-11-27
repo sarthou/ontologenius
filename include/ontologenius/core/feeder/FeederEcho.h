@@ -51,7 +51,7 @@ namespace ontologenius {
     {
       mut_.lock();
       ontologenius::compat::OntologeniusStampedString ros_msg;
-      for(auto& message : echo_messages_)
+      for(const auto& message : echo_messages_)
       {
         ros_msg.data = message.first;
         ros_msg.stamp.seconds = message.second.seconds();
@@ -61,7 +61,7 @@ namespace ontologenius {
       echo_messages_.clear();
 
       ontologenius::compat::OntologeniusExplanation ros_explanation_msg;
-      for(auto& message : expl_messages_)
+      for(const auto& message : expl_messages_)
       {
         ros_explanation_msg.fact = message.first;
         ros_explanation_msg.cause = message.second;

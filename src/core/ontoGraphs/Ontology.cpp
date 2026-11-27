@@ -129,7 +129,15 @@ namespace ontologenius {
     return false;
   }
 
-  void Ontology::save(const std::string& file_name)
+  void Ontology::setInstanceName(const std::string& name)
+  {
+    std::string ns = OntologyOwlWriter::DEFAULT_NAMESPACE;
+    if(name.empty() == false)
+      ns += "/" + name;
+    writer_.setDefaultNamespace(ns);
+  }
+
+  void Ontology::save(const std::string& file_name, const std::string& ns_option)
   {
     if(!is_init_)
     {
@@ -142,7 +150,7 @@ namespace ontologenius {
     if(file_name.empty() == false)
       writer_.setFileName(file_name);
 
-    writer_.write();
+    writer_.write("none", ns_option);
 
     writer_.setFileName(tmp_name);
   }

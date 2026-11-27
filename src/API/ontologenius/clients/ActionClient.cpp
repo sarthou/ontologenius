@@ -12,9 +12,9 @@ namespace onto {
       return (getErrorCode() == 0);
   }
 
-  bool ActionClient::save(const std::string& path)
+  bool ActionClient::save(const std::string& path, const std::string& ns_option)
   {
-    return callNR("save", path);
+    return callNR("save", ns_option.empty() ? path : path + "|" + ns_option);
   }
 
   bool ActionClient::exportToXml(const std::string& path)

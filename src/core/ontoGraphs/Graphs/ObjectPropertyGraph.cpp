@@ -431,6 +431,7 @@ namespace ontologenius {
 
     new_branch->dictionary_ = old_branch->dictionary_;
     new_branch->steady_dictionary_ = old_branch->steady_dictionary_;
+    new_branch->namespaces_ = old_branch->namespaces_;
     new_branch->comments_ = old_branch->comments_;
 
     for(const auto& child : old_branch->childs_)

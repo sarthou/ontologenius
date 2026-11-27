@@ -105,7 +105,7 @@ namespace ontologenius {
     AnonymousClassBranch(const AnonymousClassBranch& other) = delete;
     ~AnonymousClassBranch()
     {
-      for(auto* tree : ano_trees_)
+      for(auto const* tree : ano_trees_)
         delete tree;
     }
 
