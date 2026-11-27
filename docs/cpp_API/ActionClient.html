@@ -83,9 +83,17 @@
           <p>Links all the concepts loaded from files and the Internet. Before closing an ontology, exploration requests are not allowed.</p>
           <p>Returns false ontology closure fails or if the service call fails. Use getErrorCode method to get the origin.</p>
 
-          <h3 class="fn" id="save"><a name="save"></a><span class="type">bool</span> ActionClient::<span class="name">save</span>(const <span class="type">std::string</span>&amp; <i>path</i>)</h3>
-          <p>Saves the current ontology in the absolute <i>path</i> path. The <i>path</i> parameter must be of the form: my/path/to/ontology.owl</p>
-          <p>Returns false if the service call fails.</p>
+          <h3 class="fn" id="save"><a name="save"></a><span class="type">bool</span> ActionClient::<span class="name">save</span>(const <span class="type">std::string</span>&amp; <i>path</i>, const <span class="type">std::string</span>&amp; <i>ns_option</i> = &quot;&quot;)</h3>
+          <p>Saves a closed ontology. <i>path</i> is an absolute output path such as <code>/tmp/ontology.owl</code>. The optional <i>ns_option</i> selects one of three modes:</p>
+          <ul>
+            <li><code>&quot;&quot;</code> (default): write all concepts into <i>path</i>. Each node is written once, using the lexicographically first namespace recorded for its bare name across concept types.</li>
+            <li>A namespace, for example <code>&quot;http://example.org/animals&quot;</code>: write concepts recorded in that namespace into <i>path</i>. Use the exact stored namespace, without the trailing <code>#</code>. If no concepts match, the writer still creates a file.</li>
+            <li><code>&quot;split&quot;</code>: write one file per recorded namespace plus the default namespace, rather than writing <i>path</i> itself. For <code>/tmp/ontology.owl</code>, <code>http://example.org/animals</code> produces <code>/tmp/ontology_http___example_org_animals.owl</code>. Non-alphanumeric characters in the namespace become underscores. Distinct namespaces can therefore produce the same filename and overwrite each other.</li>
+          </ul>
+          <p>For filtered and split output, the writer records namespaces encountered while writing references to other concepts as <code>owl:imports</code>. Filtered output uses the namespace as the import target; split output uses an absolute path to the corresponding generated file. Imports may be incomplete, especially for property tags. Absolute paths are not portable if files are moved.</p>
+          <p>The writer uses <code>urn:absolute:ontologenius/&lt;instance-name&gt;</code> as the default namespace for nodes with no recorded namespace; the unnamed instance uses <code>urn:absolute:ontologenius</code>. Rules are written only in unfiltered output or the default-namespace file.</p>
+          <p>Returns False if the service call fails. A successful service response does not guarantee that writing the file succeeded.</p>
+
 
           <h3 class="fn" id="exportToXml"><a name="exportToXml"></a><span class="type">bool</span> ActionClient::<span class="name">exportToXml</span>(const <span class="type">std::string</span>&amp; <i>path</i>)</h3>
           <p>Exports the current modification tree in the absolute <i>path</i> path. The <i>path</i> parameter must be of the form: my/path/to/file.xml</p>

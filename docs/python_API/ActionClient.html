@@ -83,9 +83,18 @@
           <p>Link all the concepts loaded from files and the Internet. Before closing an ontology, exploration requests are not allowed.</p>
           <p>Returns false ontology closure fails or if the service call fails. Use getErrorCode method to get the origin.</p>
 
-          <h3 class="fn" id="save"><span class="hidden_type">bool</span><a name="save"></a><span class="name">save</span>(self, path)</h3>
-          <p>Saves the current ontology in the absolute <i>path</i>(str) path. The <i>path</i>(str) parameter must be of the form: my/path/to/ontology.owl</p>
-          <p>Returns False if the service call fails.</p>
+          <h3 class="fn" id="save"><span class="hidden_type">bool</span><a name="save"></a><span class="name">save</span>(self, path, namespace=&quot;&quot;)</h3>
+          <p>Saves a closed ontology. <i>path</i> is an absolute path such as <code>/tmp/ontology.owl</code>. The optional <i>namespace</i> selects the output:</p>
+          <ul>
+            <li><code>&quot;&quot;</code> (default): save all concepts in <i>path</i>.</li>
+            <li>A namespace such as <code>&quot;http://example.org/animals&quot;</code>: save matching concepts in <i>path</i>. Use the exact stored namespace without the trailing <code>#</code>.</li>
+            <li><code>&quot;split&quot;</code>: write separate files named from <i>path</i> and each namespace, with imports between them.</li>
+          </ul>
+
+          <p>For filtered and split output, the writer records namespaces encountered while writing references to other concepts as <code>owl:imports</code>. Filtered output uses the namespace as the import target; split output uses an absolute path to the corresponding generated file. Imports may be incomplete, especially for property tags. Absolute paths are not portable if files are moved.</p>
+          <p>The writer uses <code>urn:absolute:ontologenius/&lt;instance-name&gt;</code> as the default namespace for nodes with no recorded namespace; the unnamed instance uses <code>urn:absolute:ontologenius</code>. Rules are written only in unfiltered output or the default-namespace file.</p>
+
+          <p>Returns False if the service call fails. A successful service response does not guarantee that writing the file succeeded.</p>
 
           <h3 class="fn" id="export"><span class="hidden_type">bool</span><a name="export"></a><span class="name">export</span>(self, path)</h3>
           <p>Exports the current modification tree in the absolute <i>path</i>(str) path. The <i>path</i>(str) parameter must be of the form: my/path/to/file.xml</p>
