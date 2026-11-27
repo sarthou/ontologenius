@@ -27,12 +27,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Build Pagefind Index
         run:  |
-          cd docs
-          npx -y pagefind --site
+          npx -y pagefind --site ./docs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -10,126 +10,26 @@
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
   <link href="../pagefind/pagefind-ui.css" rel="stylesheet">
   <script src="../pagefind/pagefind-ui.js"></script>
+  <script src="../scripts/sidebar.js" defer></script>
 </head>
 
 <body>
-  <div class="header" id="header">
-    <header class="fixed" id="navbar">
-      <div class="container">
-        <div class="navbar-header">
-          <div id="header-buttons">
-            <ul id="header-ul" data-event="hover_intent" data-effect="fade" data-effect-speed="500">
-              <li class="header-item"><a class="header-link" href="https://github.com/sarthou/ontologenius" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" width="55px" height="55px" style="fill:currentColor"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a></li>
-            </ul>
-          </div>
-          <a class="navbar-icon" href="../index.html">
-            <img src="../images/ontologenius_light.png " alt="ontologenius" width="65px" height="65px" />
-          </a>
-        </div>
-      </div>
-    </header>
-  </div>
+  <div data-sidebar="/components/header.html"></div>
 
   <div class="main">
 
-    <div class="navigationbar">
-      <ul class="sub-navigation">
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/src/API/ontologenius">C++ API sources</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/include/ontologenius/API/ontologenius">C++ API headers</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/ontopy/ontologenius">Python API sources</a></li>
-        <li><a href="https://gitlab.com/sarthou/ontologenius/pipelines">Pipelines</a></li>
-      </ul>
-      <div class="navigationbar-title-row">
-        <h1>Ontologenius Python API Documentation</h1>
-        <div class="search-bar-wrapper">
-          <div id="search"></div>
-        </div>
-      </div>
-    </div>
-    <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        new PagefindUI({ element: '#search', baseUrl: '../', showImages: false });
-      });
-    </script>
+    <div data-sidebar="/components/navbar.html" data-title="Ontologenius Python API Documentation"></div>
 
     <div class="content">
       <div class="sidebar" style="transition: all 0.2s ease-out 0s; top: -240px;">
-        <div class="contents class-content">
-          <div id="contents-toggle" class=""></div>
-          <h3>Contents</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="#methods">Methods</a></li>
-            <li class="level1"><a href="#details">Detailed Description</a></li>
-          </ul>
-        </div>
+        
+        <div data-toc></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Getting Start</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../Download.html">Download</a></li>
-            <li class="level1">Install Ontologenius</li>
-            <li class="level2"><a href="../InstallOntologeniusROS1.html">- Install with ROS1</a></li>
-            <li class="level2"><a href="../InstallOntologeniusROS2.html">- Install with ROS2</a></li>
-            <li class="level1"><a href="../SetUp.html">Set Up Your Environnement</a></li>
-            <li class="level1"><a href="../cpp_Tutorials/Tutorials.html">Cpp Tutorials</a></li>
-            <li class="level1"><a href="../python_Tutorials/Tutorials.html">Python Tutorials</a></li>
-          </ul>
-        </div>
+        <div data-sidebar="/components/getting_start_sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Overview</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../overview/launchers.html">Launchers</a></li>
-            <li class="level1"><a href="../overview/ontoloGUI.html">OntoloGUI</a></li>
-            <li class="level1"><a href="../overview/reasonersConfiguration.html">Reasoners configuration</a></li>
-            <li class="level1"><a href="../overview/reasoningCapabilities.html">Reasoning capabilities</a></li>
-            <!--li class="level1"><a href="plugins.html">Plugins</a></li-->
-          </ul>
-        </div>
+        <div data-sidebar="/overview/sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>
-            <i class="fas fa-angle-right"></i>
-            <a href="../cpp_API/CppAPI.html">
-              All C++ Classes
-            </a>
-          </h3>
-          <h3>
-            <i class="fas fa-angle-down"></i>
-            <a href="PythonAPI.html">
-              All Python Classes
-            </a>
-          </h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="ActionClient.html">ActionClient</a></li>
-            <li class="level1"><a href="ClassClient.html">ClassClient</a></li>
-            <li class="level1"><a href="ClientBase.html">ClientBase</a></li>
-            <li class="level1"><a href="DataPropertyClient.html">DataPropertyClient</a></li>
-            <li class="level1"><a href="FeederPublisher.html"><b>FeederPublisher</b></a></li>
-            <li class="level1"><a href="IndividualClient.html">IndividualClient</a></li>
-            <li class="level1"><a href="ManagerClient.html">ManagerClient</a></li>
-            <li class="level1"><a href="ObjectPropertyClient.html">ObjectPropertyClient</a></li>
-            <li class="level1"><a href="OntologiesManipulator.html">OntologiesManipulator</a></li>
-            <li class="level1"><a href="OntologyClient.html">OntologyClient</a></li>
-            <li class="level1"><a href="OntologyManipulator.html">OntologyManipulator</a></li>
-            <li class="level1"><a href="PatternsSubscriber.html">PatternsSubscriber</a></li>
-            <li class="level1"><a href="ReasonerClient.html">ReasonerClient</a></li>
-            <li class="level1"><a href="SparqlClient.html">SparqlClient</a></li>
-            <li class="level2"><b>Index based classes</b></li>
-            <li class="level1"><a href="ClassIndexClient.html">ClassIndexClient</a></li>
-            <li class="level1"><a href="ClientBaseIndex.html">ClientBaseIndex</a></li>
-            <li class="level1"><a href="ConversionClient.html">ConversionClient</a></li>
-            <li class="level1"><a href="DataPropertyIndexClient.html">DataPropertyIndexClient</a></li>
-            <li class="level1"><a href="IndividualIndexClient.html">IndividualIndexClient</a></li>
-            <li class="level1"><a href="ObjectPropertyIndexClient.html">ObjectPropertyIndexClient</a></li>
-            <li class="level1"><a href="OntologyIndexClient.html">OntologyIndexClient</a></li>
-            <li class="level1"><a href="OntologyManipulatorIndex.html">OntologyManipulatorIndex</a></li>
-            <li class="level1"><a href="SparqlIndexClient.html">SparqlIndexClient</a></li>
-          </ul>
-        </div>
+        <div data-sidebar="sidebar.html"></div>
       </div>
 
       <div class="context">
@@ -156,37 +56,8 @@
 
         <a name="methods"></a>
         <h2 id="methods">Methods</h2>
-        <div class="table">
-          <table class="alignedsummary">
-            <tbody>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#__init__">__init__</a></b>(self, name)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#addObjectRelation">addObjectRelation</a></b>(self, concept_from, property, concept_on, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#addDataRelation">addDataRelation</a></b>(self, concept_from, concept_property, type, data, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#addInheritage">addInheritage</a></b>(self, child, parent, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#addLanguage">addLanguage</a></b>(self, concept_from, lang, name, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#addConcept">addConcept</a></b>(self, concept_from, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeRelation">removeRelation</a></b>(self, concept_from, property, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeObjectRelation">removeObjectRelation</a></b>(self, concept_from, property, concept_on, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeDataRelation">removeDataRelation</a></b>(self, concept_from, property, type, data, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeInheritage">removeInheritage</a></b>(self, concept_from, concept_on, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeLanguage">removeLanguage</a></b>(self, concept_from, lang, name, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#removeConcept">removeConcept</a></b>(self, concept_from, stamp = None)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#getNumSubscribers">getNumSubscribers</a></b>(self)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#waitConnected">waitConnected</a></b>(self)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#waitUpdate">waitUpdate</a></b>(self, timeout = 100000000)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> str </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#commit">commitAuto</a></b>(self, timeout = 100000000)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#commit2">commit</a></b>(self, commit_name, timeout = 100000000)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#checkout">checkout</a></b>(self, commit_name, timeout = 100000000)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#registerNotificationCallback">registerNotificationCallback</a></b>(self, callback)</td></tr>
 
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#export">export</a></b>(self, path)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#doVersioning">doVersioning</a></b>(self)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#getNbUncommitedData">getNbUncommitedData</a></b>(self)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> str </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#getCurrentCommit">getCurrentCommit</a></b>(self)</td></tr>
-              <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="FeederPublisher.html#compareCommits">compareCommits</a></b>(self, commit_from, commit_to = "")</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div data-summary-table></div>
 
         <a name="details"></a>
         <div class="descr">
@@ -258,30 +129,30 @@
           <p>All inheritance, properties, and labels applied to <i>concept_from</i> are also removed.</p>
           <p>If the time stamp <i>stamp</i> (rostime) is not defined, the function takes the current ROS time as the time stamp.</p>
 
-          <h3 class="fn" id="getNumSubscribers"><a name="getNumSubscribers"></a><span class="name">getNumSubscribers</span>(self)</h3>
+          <h3 class="fn" id="getNumSubscribers"><span class="hidden_type">int</span><a name="getNumSubscribers"></a><span class="name">getNumSubscribers</span>(self)</h3>
           <p>Returns the number of subscribers (int) that are currently connected to the internal ROS publisher.</p>
 
           <h3 class="fn" id="waitConnected"><a name="waitConnected"></a><span class="name">waitConnected</span>(self)</h3>
           <p>Blocks while no subscribers are currently connected to the internal ROS publisher.</p>
 
-          <h3 class="fn" id="waitUpdate"><a name="waitUpdate"></a><span class="name">waitUpdate</span>(self, timeout = 100000000)</h3>
+          <h3 class="fn" id="waitUpdate"><span class="hidden_type">bool</span><a name="waitUpdate"></a><span class="name">waitUpdate</span>(self, timeout = 100000000)</h3>
           <p>Waits until all changes have been applied.</p>
           <p>The default parameter <i>timeout</i>(int) is the expiration time in milliseconds. The default value is of 100 seconds.</p>
           <p>Returns False if the function returns on a timeout.</p>
 
-          <h3 class="fn" id="commit"><a name="commit"></a><span class="name">commitAuto</span>(self, timeout = 100000000)</h3>
+          <h3 class="fn" id="commit"><span class="hidden_type">str</span><a name="commit"></a><span class="name">commitAuto</span>(self, timeout = 100000000)</h3>
           <p>Saves all the modifications from the previous commit and waits until all changes have been applied.</p>
           <p>The default parameter <i>timeout</i>(int) is the expiration time in milliseconds. The default value is of 100 seconds.</p>
           <p>Returns the commit id (str) and an empty string if the function returns on a timeout.</p>
           <p>This function can only be used on a copied ontology.</p>
 
-          <h3 class="fn" id="commit2"><a name="commit2"></a><span class="name">commit</span>(self, commit_name, timeout = 100000000)</h3>
+          <h3 class="fn" id="commit2"><span class="hidden_type">bool</span><a name="commit2"></a><span class="name">commit</span>(self, commit_name, timeout = 100000000)</h3>
           <p>Saves all the modifications from the previous commit with a specific id <i>commit_name</i> (str) and waits until all changes have been applied.</p>
           <p>The default parameter <i>timeout</i>(int) is the expiration time in milliseconds. The default value is of 100 seconds.</p>
           <p>Returns False if the function returns on a timeout.</p>
           <p>This function can only be used on a copied ontology.</p>
 
-          <h3 class="fn" id="checkout"><a name="checkout"></a><span class="name">checkout</span>(self, commit_name, timeout = 100000000)</h3>
+          <h3 class="fn" id="checkout"><span class="hidden_type">bool</span><a name="checkout"></a><span class="name">checkout</span>(self, commit_name, timeout = 100000000)</h3>
           <p>Apply the necessary changes to return to the specified <i>commit_name</i> (str) and waits until all changes have been applied.</p>
           <p>The default parameter <i>timeout</i>(int) is the expiration time in milliseconds. The default value is of 100 seconds.</p>
           <p>Returns False if the function returns on a timeout.</p>
@@ -291,23 +162,23 @@
           <p>Register a callback function to get notifications from the reasoners.</p>
           <p>The parameter <i>callback</i> is the callback function taking a string.</p>
 
-          <h3 class="fn" id="export"><a name="export"></a><span class="name">export</span>(self, path)</h3>
+          <h3 class="fn" id="export"><span class="hidden_type">bool</span><a name="export"></a><span class="name">export</span>(self, path)</h3>
           <p>Exports the current modification tree in the absolute <i>path</i>(str) path. The <i>path</i> parameter must be of the form: my/path/to/file.xml</p>
           <p>This function has no effect on non copied ontologies.</p>
           <p>Returns False if the service call fails.</p>
 
-          <h3 class="fn" id="doVersioning"><a name="doVersioning"></a><span class="name">doVersioning</span>(self)</h3>
+          <h3 class="fn" id="doVersioning"><span class="hidden_type">bool</span><a name="doVersioning"></a><span class="name">doVersioning</span>(self)</h3>
           <p>Returns True if versionning is available on the given instance.</p>
 
-          <h3 class="fn" id="getNbUncommitedData"><a name="getNbUncommitedData"></a><span class="name">getNbUncommitedData</span>(self)</h3>
+          <h3 class="fn" id="getNbUncommitedData"><span class="hidden_type">int</span><a name="getNbUncommitedData"></a><span class="name">getNbUncommitedData</span>(self)</h3>
           <p>On versionned instances, this function returns the number of uncomited data (data published since the last commit).</p>
 
-          <h3 class="fn" id="getCurrentCommit"><a name="getCurrentCommit"></a><span class="name">getCurrentCommit</span>(self)</h3>
+          <h3 class="fn" id="getCurrentCommit"><span class="hidden_type">str</span><a name="getCurrentCommit"></a><span class="name">getCurrentCommit</span>(self)</h3>
           <p>On versionned instances, this function returns the identifier of the current parent commit.</p>
 
-          <h3 class="fn" id="compareCommits"><a name="compareCommits"></a><span class="name">compareCommits</span>(self, commit_from, commit_to = "")</h3>
+          <h3 class="fn" id="compareCommits"><span class="hidden_type">bool</span><a name="compareCommits"></a><span class="name">compareCommits</span>(self, commit_from, commit_to = "")</h3>
           <p>On versionned instances, this function compares <i>commit_from</i>(str) and <i>commit_to</i>(str). 
-             If both commit have received the same modifications, the function return true.</p>
+             If both commit have received the same modifications, the function returnss true.</p>
           <p>If <i>commit_to</i> is not set, the current state will be use instead (with uncommited data).</p>
 
         </div>
@@ -318,14 +189,7 @@
 </body>
 
 <footer>
-  <div align="center">
-    <p>
-      Brought to you by:
-      <a class="laas_logo" href="https://www.laas.fr/public/">
-        <img src="../images/LogoLAAS-2016_BW.png " alt="LAAS-CNRS" height="60px" />
-      </a>
-    </p>
-  </div>
+  <div data-sidebar="/components/footer.html"></div>
 </footer>
 
 </html>

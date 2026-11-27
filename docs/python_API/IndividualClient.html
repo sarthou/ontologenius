@@ -10,127 +10,26 @@
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
   <link href="../pagefind/pagefind-ui.css" rel="stylesheet">
   <script src="../pagefind/pagefind-ui.js"></script>
+  <script src="../scripts/sidebar.js" defer></script>
 </head>
 
 <body>
-  <div class="header" id="header">
-    <header class="fixed" id="navbar">
-      <div class="container">
-        <div class="navbar-header">
-          <div id="header-buttons">
-            <ul id="header-ul" data-event="hover_intent" data-effect="fade" data-effect-speed="500">
-              <li class="header-item"><a class="header-link" href="https://github.com/sarthou/ontologenius" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" width="55px" height="55px" style="fill:currentColor"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a></li>
-            </ul>
-          </div>
-          <a class="navbar-icon" href="../index.html">
-            <img src="../images/ontologenius_light.png " alt="ontologenius" width="65px" height="65px" />
-          </a>
-        </div>
-      </div>
-    </header>
-  </div>
+  <div data-sidebar="/components/header.html"></div>
 
   <div class="main">
 
-    <div class="navigationbar">
-      <ul class="sub-navigation">
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/src/API/ontologenius">C++ API sources</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/include/ontologenius/API/ontologenius">C++ API headers</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/ontopy/ontologenius">Python API sources</a></li>
-        <li><a href="https://gitlab.com/sarthou/ontologenius/pipelines">Pipelines</a></li>
-      </ul>
-      <div class="navigationbar-title-row">
-        <h1>Ontologenius Python API Documentation</h1>
-        <div class="search-bar-wrapper">
-          <div id="search"></div>
-        </div>
-      </div>
-    </div>
-    <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        new PagefindUI({ element: '#search', baseUrl: '../', showImages: false });
-      });
-    </script>
+    <div data-sidebar="/components/navbar.html" data-title="Ontologenius Python API Documentation"></div>
 
     <div class="content">
       <div class="sidebar" style="transition: all 0.2s ease-out 0s; top: -240px;">
-        <div class="contents class-content">
-          <div id="contents-toggle" class=""></div>
-          <h3>Contents</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="#methods">Methods</a></li>
-            <li class="level1"><a href="#reimplemented-methods">Reimplemented Methods</a></li>
-            <li class="level1"><a href="#details">Detailed Description</a></li>
-          </ul>
-        </div>
+        
+        <div data-toc></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Getting Start</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../Download.html">Download</a></li>
-            <li class="level1">Install Ontologenius</li>
-            <li class="level2"><a href="../InstallOntologeniusROS1.html">- Install with ROS1</a></li>
-            <li class="level2"><a href="../InstallOntologeniusROS2.html">- Install with ROS2</a></li>
-            <li class="level1"><a href="../SetUp.html">Set Up Your Environnement</a></li>
-            <li class="level1"><a href="../cpp_Tutorials/Tutorials.html">Cpp Tutorials</a></li>
-            <li class="level1"><a href="../python_Tutorials/Tutorials.html">Python Tutorials</a></li>
-          </ul>
-        </div>
+        <div data-sidebar="/components/getting_start_sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Overview</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../overview/launchers.html">Launchers</a></li>
-            <li class="level1"><a href="../overview/ontoloGUI.html">OntoloGUI</a></li>
-            <li class="level1"><a href="../overview/reasonersConfiguration.html">Reasoners configuration</a></li>
-            <li class="level1"><a href="../overview/reasoningCapabilities.html">Reasoning capabilities</a></li>
-            <!--li class="level1"><a href="plugins.html">Plugins</a></li-->
-          </ul>
-        </div>
+        <div data-sidebar="/overview/sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>
-            <i class="fas fa-angle-right"></i>
-            <a href="../cpp_API/CppAPI.html">
-              All C++ Classes
-            </a>
-          </h3>
-          <h3>
-            <i class="fas fa-angle-down"></i>
-            <a href="PythonAPI.html">
-              All Python Classes
-            </a>
-          </h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="ActionClient.html">ActionClient</a></li>
-            <li class="level1"><a href="ClassClient.html">ClassClient</a></li>
-            <li class="level1"><a href="ClientBase.html">ClientBase</a></li>
-            <li class="level1"><a href="DataPropertyClient.html">DataPropertyClient</a></li>
-            <li class="level1"><a href="FeederPublisher.html">FeederPublisher</a></li>
-            <li class="level1"><a href="IndividualClient.html"><b>IndividualClient</b></a></li>
-            <li class="level1"><a href="ManagerClient.html">ManagerClient</a></li>
-            <li class="level1"><a href="ObjectPropertyClient.html">ObjectPropertyClient</a></li>
-            <li class="level1"><a href="OntologiesManipulator.html">OntologiesManipulator</a></li>
-            <li class="level1"><a href="OntologyClient.html">OntologyClient</a></li>
-            <li class="level1"><a href="OntologyManipulator.html">OntologyManipulator</a></li>
-            <li class="level1"><a href="PatternsSubscriber.html">PatternsSubscriber</a></li>
-            <li class="level1"><a href="ReasonerClient.html">ReasonerClient</a></li>
-            <li class="level1"><a href="SparqlClient.html">SparqlClient</a></li>
-            <li class="level2"><b>Index based classes</b></li>
-            <li class="level1"><a href="ClassIndexClient.html">ClassIndexClient</a></li>
-            <li class="level1"><a href="ClientBaseIndex.html">ClientBaseIndex</a></li>
-            <li class="level1"><a href="ConversionClient.html">ConversionClient</a></li>
-            <li class="level1"><a href="DataPropertyIndexClient.html">DataPropertyIndexClient</a></li>
-            <li class="level1"><a href="IndividualIndexClient.html">IndividualIndexClient</a></li>
-            <li class="level1"><a href="ObjectPropertyIndexClient.html">ObjectPropertyIndexClient</a></li>
-            <li class="level1"><a href="OntologyIndexClient.html">OntologyIndexClient</a></li>
-            <li class="level1"><a href="OntologyManipulatorIndex.html">OntologyManipulatorIndex</a></li>
-            <li class="level1"><a href="SparqlIndexClient.html">SparqlIndexClient</a></li>
-          </ul>
-        </div>
+        <div data-sidebar="sidebar.html"></div>
       </div>
 
       <div class="context">
@@ -157,88 +56,8 @@
 
         <a name="methods"></a>
         <h2 id="methods">Methods</h2>
-        <div class="table">
-          <table class="alignedsummary">
-            <tbody>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#__init__">__init__</a></b>(self, name)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getType">getType</a></b>(self, name)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getSame">getSame</a></b>(self, name)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getDistincts">getDistincts</a></b>(self, name)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getOn">getOn</a></b>(self, name, property, selector = '')</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getFrom">getFrom</a></b>(self, property, name, selector = '')</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getWith">getWith</a></b>(self, indiv_from, indiv_to, selector = '', depth = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelatedFrom">getRelatedFrom</a></b>(self, property)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelatedOn">getRelatedOn</a></b>(self, property)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelatedWith">getRelatedWith</a></b>(self, name, selector = '')</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelationFrom">getRelationFrom</a></b>(self, name, depth = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelationOn">getRelationOn</a></b>(self, name, depth = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelationWith">getRelationWith</a></b>(self, name, selector = '')</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getDomainOf">getDomainOf</a></b>(self, name, selector = '', depth = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRangeOf">getRangeOf</a></b>(self, name, selector = '', depth = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> bool </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#isRelationInferred">isRelationInferred</a></b>(self, subject, property, object)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> bool </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#isInheritanceInferred">isInheritanceInferred</a></b>(self, subject, class_name)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getRelationInferenceExplanation">getRelationInferenceExplanation</a></b>(self, subject, property, object, compress = False)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> str[] </td>
-                <td class="memItemRight bottomAlign"><b><a href="IndividualClient.html#getInheritanceInferenceExplanation">getInheritanceInferenceExplanation</a></b>(self, subject, class_name, compress = False)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+
+        <div data-summary-table></div>
 
         <a name="reimplemented-methods"></a>
         <h2 id="reimplemented-methods">Reimplemented Methods</h2>
@@ -264,71 +83,71 @@
           <p>Constructs a class client.</p>
           <p>Can be used in a multi-ontology mode by specifying the name of the ontology <i>name</i>(str). For classic use, <i>name</i> should be defined as ''.</p>
 
-          <h3 class="fn" id="getType"><a name="getType"></a><span class="name">getType</span>(self, name)</h3>
+          <h3 class="fn" id="getType"><span class="hidden_type">str[]</span><a name="getType"></a><span class="name">getType</span>(self, name)</h3>
           <p>Gives all the individuals (str[]) of the type of the given class <i>name</i>(str).</p>
 
-          <h3 class="fn" id="getSame"><a name="getSame"></a><span class="name">getSame</span>(self, name)</h3>
+          <h3 class="fn" id="getSame"><span class="hidden_type">str[]</span><a name="getSame"></a><span class="name">getSame</span>(self, name)</h3>
           <p>Gives all the individuals (str[]) that are defined as being identical to the individual <i>name</i>(str).</p>
 
-          <h3 class="fn" id="getDistincts"><a name="getDistincts"></a><span class="name">getDistincts</span>(self, name)</h3>
+          <h3 class="fn" id="getDistincts"><span class="hidden_type">str[]</span><a name="getDistincts"></a><span class="name">getDistincts</span>(self, name)</h3>
           <p>Gives all the defined individuals (str[]) as being distinct from the individual <i>name</i>(str).</p>
 
-          <h3 class="fn" id="getOn"><a name="getOn"></a><span class="name">getOn</span>(self, name, property, selector = '')</h3>
+          <h3 class="fn" id="getOn"><span class="hidden_type">str[]</span><a name="getOn"></a><span class="name">getOn</span>(self, name, property, selector = '')</h3>
           <p>Gives all the individuals (str[]) pointed by the property <i>property</i>(str) and applied to the individual <i>name</i>(str).</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> class. The default value '' represents no restriction on the result.</p>
 
-          <h3 class="fn" id="getFrom"><a name="getFrom"></a><span class="name">getFrom</span>(self, property, name, selector = '')</h3>
+          <h3 class="fn" id="getFrom"><span class="hidden_type">str[]</span><a name="getFrom"></a><span class="name">getFrom</span>(self, property, name, selector = '')</h3>
           <p>Gives all the individuals (str[]) having the given property <i>property</i>(str) and pointing to the individual <i>name</i>(str).</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> class. The default value '' represents no restriction on the result.</p>
 
-          <h3 class="fn" id="getWith"><a name="getWith"></a><span class="name">getWith</span>(self, indiv_from, indiv_to, selector = '', depth = -1)</h3>
+          <h3 class="fn" id="getWith"><span class="hidden_type">str[]</span><a name="getWith"></a><span class="name">getWith</span>(self, indiv_from, indiv_to, selector = '', depth = -1)</h3>
           <p>Gives all the properties (str[]) linking the individual <i>indiv_from</i>(str) to the individual <i>indiv_to</i>(str).</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> property. The default value '' represents no restriction on the result.</p>
           <p>The optional <i>depth</i>(int) parameter can be set to limit tree propagation to a specific value. The default value -1 represents no propagation limitation.</p>
 
-          <h3 class="fn" id="getRelatedFrom"><a name="getRelatedFrom"></a><span class="name">getRelatedFrom</span>(self, property)</h3>
+          <h3 class="fn" id="getRelatedFrom"><span class="hidden_type">str[]</span><a name="getRelatedFrom"></a><span class="name">getRelatedFrom</span>(self, property)</h3>
           <p>Gives all the individuals (str[]) possessing the property <i>property</i>(str).</p>
 
-          <h3 class="fn" id="getRelatedOn"><a name="getRelatedOn"></a><span class="name">getRelatedOn</span>(self, property)</h3>
+          <h3 class="fn" id="getRelatedOn"><span class="hidden_type">str[]</span><a name="getRelatedOn"></a><span class="name">getRelatedOn</span>(self, property)</h3>
           <p>Gives all the individuals (str[]) pointed to by the property <i>property</i>(str).</p>
 
-          <h3 class="fn" id="getRelatedWith"><a name="getRelatedWith"></a><span class="name">getRelatedWith</span>(self, name, selector = '')</h3>
+          <h3 class="fn" id="getRelatedWith"><span class="hidden_type">str[]</span><a name="getRelatedWith"></a><span class="name">getRelatedWith</span>(self, name, selector = '')</h3>
           <p>Gives all the individuals (str[]) having a property pointing to the individual <i>name</i>(str).</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> class. The default value '' represents no restriction on the result.</p>
 
-          <h3 class="fn" id="getRelationFrom"><a name="getRelationFrom"></a><span class="name">getRelationFrom</span>(self, name, depth = -1)</h3>
+          <h3 class="fn" id="getRelationFrom"><span class="hidden_type">str[]</span><a name="getRelationFrom"></a><span class="name">getRelationFrom</span>(self, name, depth = -1)</h3>
           <p>Gives all the properties (str[]) applied to the individual <i>name</i>(str).</p>
           <p>The optional <i>depth</i>(int) parameter can be set to limit tree propagation to a specific value. The default value -1 represents no propagation limitation.</p>
 
-          <h3 class="fn" id="getRelationOn"><a name="getRelationOn"></a><span class="name">getRelationOn</span>(self, name, depth = -1)</h3>
+          <h3 class="fn" id="getRelationOn"><span class="hidden_type">str[]</span><a name="getRelationOn"></a><span class="name">getRelationOn</span>(self, name, depth = -1)</h3>
           <p>Gives all the properties (str[]) going to the individual <i>name</i>(str).</p>
           <p>The optional <i>depth</i>(int) parameter can be set to limit tree propagation to a specific value. The default value -1 represents no propagation limitation.</p>
 
-          <h3 class="fn" id="getRelationWith"><a name="getRelationWith"></a><span class="name">getRelationWith</span>(self, name, selector = '')</h3>
+          <h3 class="fn" id="getRelationWith"><span class="hidden_type">str[]</span><a name="getRelationWith"></a><span class="name">getRelationWith</span>(self, name, selector = '')</h3>
           <p>Gives all the individuals (str[]) pointed by a property applied to the individual <i>name</i>(str).</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> class. The default value '' represents no restriction on the result.</p>
 
-          <h3 class="fn" id="getDomainOf"><a name="getDomainOf"></a><span class="name">getDomainOf</span>(self, name, selector = '', depth = -1)</h3>
+          <h3 class="fn" id="getDomainOf"><span class="hidden_type">str[]</span><a name="getDomainOf"></a><span class="name">getDomainOf</span>(self, name, selector = '', depth = -1)</h3>
           <p>Gives all the properties (str[]) for which the individual <i>name</i>(str) is part of the domain.</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> property. The default value '' represents no restriction on the result.</p>
           <p>The optional <i>depth</i>(int) parameter can be set to limit tree propagation of the individual to a specific value. The default value -1 represents no propagation limitation.</p>
 
-          <h3 class="fn" id="getRangeOf"><a name="getRangeOf"></a><span class="name">getRangeOf</span>(self, name, selector = '', depth = -1)</h3>
+          <h3 class="fn" id="getRangeOf"><span class="hidden_type">str[]</span><a name="getRangeOf"></a><span class="name">getRangeOf</span>(self, name, selector = '', depth = -1)</h3>
           <p>Gives all the properties (str[]) for which the individual <i>name</i>(str) is part of the range.</p>
           <p>The optional <i>selector</i>(str) parameter can be set to only get results inheriting from the <i>selector</i> property. The default value '' represents no restriction on the result.</p>
           <p>The optional <i>depth</i>(int) parameter can be set to limit tree propagation of the individual to a specific value. The default value -1 represents no propagation limitation.</p>
 
-          <h3 class="fn" id="isRelationInferred"><a name="isRelationInferred"></a><span class="name">isRelationInferred</span>(self, subject, property, object)</h3>
+          <h3 class="fn" id="isRelationInferred"><span class="hidden_type">bool</span><a name="isRelationInferred"></a><span class="name">isRelationInferred</span>(self, subject, property, object)</h3>
           <p>Tests if the relation (str, str, str) has been inferred or not.</p>
 
-          <h3 class="fn" id="isInheritanceInferred"><a name="isInheritanceInferred"></a><span class="name">isInheritanceInferred</span>(self, subject, class_name)</h3>
+          <h3 class="fn" id="isInheritanceInferred"><span class="hidden_type">bool</span><a name="isInheritanceInferred"></a><span class="name">isInheritanceInferred</span>(self, subject, class_name)</h3>
           <p>Tests if the inheritance (str, str) has been inferred or not.</p>
 
-          <h3 class="fn" id="getRelationInferenceExplanation"><a name="getRelationInferenceExplanation"></a><span class="name">getRelationInferenceExplanation</span>(self, subject, property, object, compress = False)</h3>
+          <h3 class="fn" id="getRelationInferenceExplanation"><span class="hidden_type">str[]</span><a name="getRelationInferenceExplanation"></a><span class="name">getRelationInferenceExplanation</span>(self, subject, property, object, compress = False)</h3>
           <p>Gives all the relations (str[]) used in the inference of the provided relation (str, str, str).</p>
           <p>The optional <i>compress</i> parameter can be set to true to get a compressed version of the explanation, removing inheritance chains. The default value false represents no compression.</p>
 
-          <h3 class="fn" id="getInheritanceInferenceExplanation"><a name="getInheritanceInferenceExplanation"></a><span class="name">getInheritanceInferenceExplanation</span>(self, subject, class_name, compress = False)</h3>
+          <h3 class="fn" id="getInheritanceInferenceExplanation"><span class="hidden_type">str[]</span><a name="getInheritanceInferenceExplanation"></a><span class="name">getInheritanceInferenceExplanation</span>(self, subject, class_name, compress = False)</h3>
           <p>Gives all the relations (str[]) used in the inference of the provided inheritage (str, str).</p>
           <p>The optional <i>compress</i> parameter can be set to true to get a compressed version of the explanation, removing inheritance chains. The default value false represents no compression.</p>
 
@@ -340,14 +159,7 @@
 </body>
 
 <footer>
-  <div align="center">
-    <p>
-      Brought to you by:
-      <a class="laas_logo" href="https://www.laas.fr/public/">
-        <img src="../images/LogoLAAS-2016_BW.png " alt="LAAS-CNRS" height="60px" />
-      </a>
-    </p>
-  </div>
+  <div data-sidebar="/components/footer.html"></div>
 </footer>
 
 </html>

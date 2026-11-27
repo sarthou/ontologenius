@@ -11,133 +11,27 @@
         integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
   <link href="../pagefind/pagefind-ui.css" rel="stylesheet">
   <script src="../pagefind/pagefind-ui.js"></script>
+  <script src="../scripts/sidebar.js" defer></script>
 </head>
 
 <body>
-  <div class="header" id="header">
-    <header class="fixed" id="navbar">
-      <div class="container">
-        <div class="navbar-header">
-          <div id="header-buttons">
-            <ul id="header-ul" data-event="hover_intent" data-effect="fade" data-effect-speed="500">
-              <li class="header-item"><a class="header-link" href="https://github.com/sarthou/ontologenius"
-                   tabindex="0"><img
-                       src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Octicons-mark-github.svg/1200px-Octicons-mark-github.svg.png"
-                       alt="github" width="40px" height="40px" /></a></li>
-            </ul>
-          </div>
-          <a class="navbar-icon" href="../index.html">
-            <img src="../images/ontologenius_light.png " alt="ontologenius" width="65px" height="65px" />
-          </a>
-        </div>
-      </div>
-    </header>
-  </div>
+  <div data-sidebar="/components/header.html"></div>
 
   <div class="main">
 
-    <div class="navigationbar">
-      <ul class="sub-navigation">
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/src/API/ontologenius">C++ API sources</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/include/ontologenius/API/ontologenius">C++ API
-            headers</a></li>
-        <li><a href="https://github.com/sarthou/ontologenius/tree/master/ontopy/ontologenius">Python API sources</a>
-        </li>
-        <li><a href="https://gitlab.com/sarthou/ontologenius/pipelines">Pipelines</a></li>
-      </ul>
-      <div class="navigationbar-title-row">
-        <h1>Ontologenius Cpp API Documentation</h1>
-        <div class="search-bar-wrapper">
-          <div id="search"></div>
-        </div>
-      </div>
-    </div>
-    <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        new PagefindUI({ element: '#search', baseUrl: '../', showImages: false });
-      });
-    </script>
+    <div data-sidebar="/components/navbar.html" data-title="Ontologenius Cpp API Documentation"></div>
 
     <div class="content">
       <div class="sidebar" style="transition: all 0.2s ease-out 0s; top: -240px;">
-        <div class="contents class-content">
-          <div id="contents-toggle" class=""></div>
-          <h3>Contents</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="#public-functions">Public Functions</a></li>
-            <li class="level1"><a href="#reimplemented-public-functions">Reimplemented Public Functions</a></li>
-            <li class="level1"><a href="#details">Detailed Description</a></li>
-          </ul>
-        </div>
+        
+        <div data-toc></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Getting Start</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../Download.html">Download</a></li>
-            <li class="level1">Install Ontologenius</li>
-            <li class="level2"><a href="../InstallOntologeniusROS1.html">- Install with ROS1</a></li>
-            <li class="level2"><a href="../InstallOntologeniusROS2.html">- Install with ROS2</a></li>
-            <li class="level1"><a href="../SetUp.html">Set Up Your Environnement</a></li>
-            <li class="level1"><a href="../cpp_Tutorials/Tutorials.html">Cpp Tutorials</a></li>
-            <li class="level1"><a href="../python_Tutorials/Tutorials.html">Python Tutorials</a></li>
-          </ul>
-        </div>
+        <div data-sidebar="/components/getting_start_sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>Overview</h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="../overview/launchers.html">Launchers</a></li>
-            <li class="level1"><a href="../overview/ontoloGUI.html">OntoloGUI</a></li>
-            <li class="level1"><a href="../overview/reasonersConfiguration.html">Reasoners configuration</a></li>
-            <li class="level1"><a href="../overview/reasoningCapabilities.html">Reasoning capabilities</a></li>
-            <!--li class="level1"><a href="plugins.html">Plugins</a></li-->
-          </ul>
-        </div>
+        <div data-sidebar="/overview/sidebar.html"></div>
 
-        <div class="contents">
-          <div id="contents-toggle" class=""></div>
-          <h3>
-            <i class="fas fa-angle-down"></i>
-            <a href="CppAPI.html">
-              All C++ Classes
-            </a>
-          </h3>
-          <ul style="display: block;">
-            <li class="level1"><a href="ActionClient.html">ActionClient</a></li>
-            <li class="level1"><a href="ClassClient.html">ClassClient</a></li>
-            <li class="level1"><a href="ClientBase.html">ClientBase</a></li>
-            <li class="level1"><a href="DataPropertyClient.html">DataPropertyClient</a></li>
-            <li class="level1"><a href="FeederPublisher.html">FeederPublisher</a></li>
-            <li class="level1"><a href="IndividualClient.html">IndividualClient</a></li>
-            <li class="level1"><a href="ManagerClient.html">ManagerClient</a></li>
-            <li class="level1"><a href="ObjectPropertyClient.html">ObjectPropertyClient</a></li>
-            <li class="level1"><a href="OntologiesManipulator.html">OntologiesManipulator</a></li>
-            <li class="level1"><a href="OntologyClient.html">OntologyClient</a></li>
-            <li class="level1"><a href="OntologyManipulator.html">OntologyManipulator</a></li>
-            <li class="level1"><a href="PatternsSubscriber.html"><b>PatternsSubscriber</b></a></li>
-            <li class="level1"><a href="ReasonerClient.html">ReasonerClient</a></li>
-            <li class="level1"><a href="SparqlClient.html">SparqlClient</a></li>
-            <li class="level2"><b>Index based classes</b></li>
-            <li class="level1"><a href="ClassIndexClient.html">ClassIndexClient</a></li>
-            <li class="level1"><a href="ClientBaseIndex.html">ClientBaseIndex</a></li>
-            <li class="level1"><a href="ConversionClient.html">ConversionClient</a></li>
-            <li class="level1"><a href="DataPropertyIndexClient.html">DataPropertyIndexClient</a></li>
-            <li class="level1"><a href="IndividualIndexClient.html">IndividualIndexClient</a></li>
-            <li class="level1"><a href="ObjectPropertyIndexClient.html">ObjectPropertyIndexClient</a></li>
-            <li class="level1"><a href="OntologyIndexClient.html">OntologyIndexClient</a></li>
-            <li class="level1"><a href="OntologyManipulatorIndex.html">OntologyManipulatorIndex</a></li>
-            <li class="level1"><a href="SparqlIndexClient.html">SparqlIndexClient</a></li>
-          </ul>
-          </br>
-          <h3>
-            <i class="fas fa-angle-right"></i>
-            <a href="../python_API/PythonAPI.html">
-              All Python Classes
-            </a>
-          </h3>
-        </div>
+        <div data-sidebar="sidebar.html"></div>
+        <script src="../scripts/sidebar.js" defer></script>
       </div>
 
       <div class="context">
@@ -162,37 +56,8 @@
 
         <a name="public-functions"></a>
         <h2 id="public-functions">Public Functions</h2>
-        <div class="table">
-          <table class="alignedsummary">
-            <tbody>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> </td>
-                <td class="memItemRight bottomAlign"><b><a
-                       href="PatternsSubscriber.html#PatternsSubscriber">PatternsSubscriber</a></b>(const
-                  std::string&amp; <i>name</i>)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> int </td>
-                <td class="memItemRight bottomAlign"><b><a href="PatternsSubscriber.html#subscribe">subscribe</a></b>
-                  (const std::string&amp; <i>pattern</i>,
-                  const std::function&lt;void(const std::string&amp;)&gt;&amp; <i>callback</i>,
-                  int <i>count</i> = -1)</td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign">bool</td>
-                <td class="memItemRight bottomAlign"><b><a
-                       href="PatternsSubscriber.html#cancel">cancel</a></b>(size_t <i>id</i>)
-                </td>
-              </tr>
-              <tr>
-                <td class="memItemLeft rightAlign topAlign"> bool </td>
-                <td class="memItemRight bottomAlign"><b><a
-                       href="PatternsSubscriber.html#end">end</a></b>()
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        
+        <div data-summary-table></div>
 
         <a name="details"></a>
         <div class="descr">
@@ -246,14 +111,7 @@
 </body>
 
 <footer>
-  <div align="center">
-    <p>
-      Brought to you by:
-      <a class="laas_logo" href="https://www.laas.fr/public/">
-        <img src="../images/LogoLAAS-2016_BW.png " alt="LAAS-CNRS" height="60px" />
-      </a>
-    </p>
-  </div>
+  <div data-sidebar="/components/footer.html"></div>
 </footer>
 
 </html>
