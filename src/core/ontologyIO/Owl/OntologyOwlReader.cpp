@@ -4,8 +4,10 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <set>
 #include <string>
 #include <tinyxml2.h>
+#include <utility>
 #include <vector>
 
 #include "ontologenius/core/ontoGraphs/Branchs/Elements.h"
@@ -23,6 +25,78 @@
 
 namespace ontologenius {
 
+  namespace {
+    using NamespaceBindings = std::map<std::string, std::string>;
+
+    std::string canonicalName(const std::string& name, const NamespaceBindings& bindings, bool attribute)
+    {
+      const auto colon = name.find(':');
+      const std::string prefix = colon == std::string::npos ? "" : name.substr(0, colon);
+      const std::string local = colon == std::string::npos ? name : name.substr(colon + 1);
+      if(attribute && prefix.empty())
+        return name;
+
+      const auto binding = bindings.find(prefix);
+      if(binding == bindings.end() || binding->second.empty())
+        return name;
+      const auto& uri = binding->second;
+      if(uri == "http://www.w3.org/1999/02/22-rdf-syntax-ns#") return "rdf:" + local;
+      if(uri == "http://www.w3.org/2000/01/rdf-schema#") return "rdfs:" + local;
+      if(uri == "http://www.w3.org/2002/07/owl#") return "owl:" + local;
+      if(uri == "http://www.w3.org/2003/11/swrl#") return "swrl:" + local;
+      if(uri == "http://www.w3.org/XML/1998/namespace") return "xml:" + local;
+      if(prefix == "onto" && (local == "label" || local == "probability"))
+        return name;
+      return attribute ? "ns_" + prefix + ":" + local : "ns:" + local;
+    }
+
+    // tinyxml2 keeps prefixes verbatim; canonicalize known vocabularies while retaining property namespaces.
+    bool normalizeElement(tinyxml2::XMLElement* elem,
+                          NamespaceBindings bindings,
+                          std::unordered_map<const tinyxml2::XMLElement*, std::string>& element_namespaces)
+    {
+      for(const auto* attr = elem->FirstAttribute(); attr != nullptr; attr = attr->Next())
+      {
+        const std::string name = attr->Name();
+        if(name == "xmlns")
+          bindings[""] = attr->Value();
+        else if(name.compare(0, 6, "xmlns:") == 0)
+          bindings[name.substr(6)] = attr->Value();
+      }
+
+      const std::string original_name = elem->Name();
+      const auto colon = original_name.find(':');
+      const auto binding = bindings.find(colon == std::string::npos ? "" : original_name.substr(0, colon));
+      if(binding != bindings.end())
+        element_namespaces[elem] = binding->second;
+      elem->SetName(canonicalName(original_name, bindings, false).c_str());
+
+      std::vector<std::pair<std::string, std::string>> attributes;
+      std::set<std::string> names;
+      for(const auto* attr = elem->FirstAttribute(); attr != nullptr; attr = attr->Next())
+      {
+        const std::string original = attr->Name();
+        const std::string name = (original == "xmlns" || original.compare(0, 6, "xmlns:") == 0)
+                                   ? original : canonicalName(original, bindings, true);
+        if(!names.insert(name).second)
+        {
+          Display::error("Duplicate XML attribute after namespace resolution: " + name);
+          return false;
+        }
+        attributes.emplace_back(name, attr->Value());
+      }
+      while(elem->FirstAttribute() != nullptr)
+        elem->DeleteAttribute(elem->FirstAttribute()->Name());
+      for(const auto& attr : attributes)
+        elem->SetAttribute(attr.first.c_str(), attr.second.c_str());
+
+      for(auto* child = elem->FirstChildElement(); child != nullptr; child = child->NextSiblingElement())
+        if(!normalizeElement(child, bindings, element_namespaces))
+          return false;
+      return true;
+    }
+  } // namespace
+
   OntologyOwlReader::OntologyOwlReader(OntologyGraphs* graphs) : OntologyReader(graphs),
                                                                  card_map_{
                                                                    {"owl:someValuesFrom",          "some"   },
@@ -39,7 +113,8 @@ namespace ontologenius {
     removeDocType(content);
 
     tinyxml2::XMLDocument doc;
-    doc.Parse(static_cast<const char*>(content.c_str()));
+    if(!prepareDocument(doc, content, uri))
+      return OTHER;
     tinyxml2::XMLElement* rdf = doc.FirstChildElement();
     if(individual == false)
       return read(rdf, uri);
@@ -66,7 +141,8 @@ namespace ontologenius {
     removeDocType(response);
 
     tinyxml2::XMLDocument doc;
-    doc.Parse(static_cast<const char*>(response.c_str()));
+    if(!prepareDocument(doc, response, file_name))
+      return OTHER;
     tinyxml2::XMLElement* rdf = doc.FirstChildElement();
     if(individual == false)
       return read(rdf, file_name);
@@ -80,7 +156,8 @@ namespace ontologenius {
     removeDocType(content);
 
     tinyxml2::XMLDocument doc;
-    doc.Parse(static_cast<const char*>(content.c_str()));
+    if(!prepareDocument(doc, content, "OWL imports"))
+      return {};
     tinyxml2::XMLElement* rdf = doc.FirstChildElement();
 
     if(rdf == nullptr)
@@ -90,8 +167,16 @@ namespace ontologenius {
     else
     {
       auto* ontology_elem = rdf->FirstChildElement("owl:Ontology");
+      if(ontology_elem == nullptr)
+        return imports;
       for(tinyxml2::XMLElement* elem = ontology_elem->FirstChildElement("owl:imports"); elem != nullptr; elem = elem->NextSiblingElement("owl:imports"))
-        imports.emplace_back(elem->Attribute("rdf:resource"));
+      {
+        const char* resource = elem->Attribute("rdf:resource");
+        if(resource != nullptr)
+          imports.emplace_back(resource);
+        else
+          Display::warning("owl:imports is missing rdf:resource");
+      }
     }
 
     return imports;
@@ -202,16 +287,35 @@ namespace ontologenius {
     }
   }
 
+  bool OntologyOwlReader::prepareDocument(tinyxml2::XMLDocument& doc, const std::string& content, const std::string& name)
+  {
+    element_namespaces_.clear();
+    if(doc.Parse(content.c_str()) != tinyxml2::XML_SUCCESS)
+    {
+      Display::error("Failed to parse OWL XML: " + name + " (" + doc.ErrorStr() + ")");
+      return false;
+    }
+    if(doc.FirstChildElement() == nullptr)
+    {
+      Display::error("Failed to parse OWL XML: " + name + " (no root element)");
+      return false;
+    }
+    NamespaceBindings bindings{{"xml", "http://www.w3.org/XML/1998/namespace"}};
+    return normalizeElement(doc.FirstChildElement(), bindings, element_namespaces_);
+  }
+
   void OntologyOwlReader::setDocumentNamespace(tinyxml2::XMLElement* rdf)
   {
     document_ns_.clear();
     const char* base = rdf->Attribute("xml:base");
-    if(base == nullptr)
+    if(base == nullptr || *base == '\0')
     {
       const auto* ontology_elem = rdf->FirstChildElement("owl:Ontology");
       if(ontology_elem != nullptr)
         base = ontology_elem->Attribute("rdf:about");
     }
+    if(base == nullptr || *base == '\0')
+      base = rdf->Attribute("xmlns");
     if(base != nullptr)
       document_ns_ = trimNamespace(base);
   }
@@ -222,8 +326,18 @@ namespace ontologenius {
     if(about != nullptr)
     {
       const std::string uri(about);
-      return (uri.find('#') != std::string::npos) ? trimNamespace(uri.substr(0, uri.find('#'))) : document_ns_;
+      const auto hash = uri.find('#');
+      if(hash != std::string::npos && hash != 0)
+        return trimNamespace(uri.substr(0, hash));
     }
+    for(auto* node = elem; node != nullptr; node = node->Parent() == nullptr ? nullptr : node->Parent()->ToElement())
+    {
+      const char* base = node->Attribute("xml:base");
+      if(base != nullptr && *base != '\0')
+        return trimNamespace(base);
+    }
+    if(document_ns_.empty() && about != nullptr && *about == '#')
+      Display::warning("Cannot resolve fragment namespace for " + std::string(about) + ": no base or default namespace");
     return document_ns_;
   }
 
@@ -237,6 +351,8 @@ namespace ontologenius {
   void OntologyOwlReader::readClass(tinyxml2::XMLElement* elem)
   {
     ClassDescriptor_t class_descriptor;
+    std::vector<std::pair<std::string, std::string>> object_property_namespaces;
+    std::vector<std::pair<std::string, std::string>> data_property_namespaces;
     EquivalentClassDescriptor_t anonymous_descriptor;
     EquivalentClassDescriptor_t sub_anonymous_descriptor;
     std::string node_name = getAttribute(elem, std::vector<std::string>{"rdf:about", "rdf:ID"});
@@ -274,13 +390,21 @@ namespace ontologenius {
           if((ns != "owl") && (ns != "rdf") && (ns != "rdfs"))
           {
             const std::string property = sub_elem_name.substr(sub_elem_name.find(':') + 1);
+            const auto ns_it = element_namespaces_.find(sub_elem);
+            const std::string property_ns = ns_it == element_namespaces_.end() ? "" : trimNamespace(ns_it->second);
             if(testAttribute(sub_elem, "rdf:resource"))
+            {
               OntologyReader::push(class_descriptor.object_relations_, PairElement<std::string, std::string>(property, toString(sub_elem), probability), "$", "^");
+              object_property_namespaces.emplace_back(property, property_ns);
+            }
             else if(testAttribute(sub_elem, "rdf:datatype"))
             {
               const char* value = sub_elem->GetText();
               if(value != nullptr)
+              {
                 OntologyReader::push(class_descriptor.data_relations_, PairElement<std::string, std::string>(property, toString(sub_elem, "rdf:datatype") + "#" + std::string(value), probability), "$", "^");
+                data_property_namespaces.emplace_back(property, property_ns);
+              }
             }
           }
         }
@@ -305,12 +429,18 @@ namespace ontologenius {
 
     graphs_->classes_.add(node_name, class_descriptor);
     addNamespace(graphs_->classes_, node_name, getNamespace(elem));
+    for(const auto& property : object_property_namespaces)
+      addNamespace(graphs_->object_properties_, property.first, property.second);
+    for(const auto& property : data_property_namespaces)
+      addNamespace(graphs_->data_properties_, property.first, property.second);
     nb_loaded_elem_++;
   }
 
   void OntologyOwlReader::readIndividual(tinyxml2::XMLElement* elem)
   {
     IndividualDescriptor_t individual_descriptor;
+    std::vector<std::pair<std::string, std::string>> object_property_namespaces;
+    std::vector<std::pair<std::string, std::string>> data_property_namespaces;
     std::string node_name = getAttribute(elem, std::vector<std::string>{"rdf:about", "rdf:ID"});
     if(node_name.empty() == false)
     {
@@ -337,13 +467,21 @@ namespace ontologenius {
           if((ns != "owl") && (ns != "rdf") && (ns != "rdfs"))
           {
             const std::string property = sub_elem_name.substr(sub_elem_name.find(':') + 1);
+            const auto ns_it = element_namespaces_.find(sub_elem);
+            const std::string property_ns = ns_it == element_namespaces_.end() ? "" : trimNamespace(ns_it->second);
             if(testAttribute(sub_elem, "rdf:resource"))
+            {
               OntologyReader::push(individual_descriptor.object_relations_, PairElement<std::string, std::string>(property, toString(sub_elem), probability), "$", "^");
+              object_property_namespaces.emplace_back(property, property_ns);
+            }
             else if(testAttribute(sub_elem, "rdf:datatype"))
             {
               const char* value = sub_elem->GetText();
               if(value != nullptr)
+              {
                 OntologyReader::push(individual_descriptor.data_relations_, PairElement<std::string, std::string>(property, toString(sub_elem, "rdf:datatype") + "#" + std::string(value), probability), "$", "^");
+                data_property_namespaces.emplace_back(property, property_ns);
+              }
             }
           }
         }
@@ -351,6 +489,10 @@ namespace ontologenius {
     }
     graphs_->individuals_.add(node_name, individual_descriptor);
     addNamespace(graphs_->individuals_, node_name, getNamespace(elem));
+    for(const auto& property : object_property_namespaces)
+      addNamespace(graphs_->object_properties_, property.first, property.second);
+    for(const auto& property : data_property_namespaces)
+      addNamespace(graphs_->data_properties_, property.first, property.second);
     nb_loaded_elem_++;
   }
 

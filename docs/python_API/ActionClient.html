@@ -112,6 +112,8 @@
           <p>Load an ontology file (.owl or .ttl) stored at <i>uri</i>(str) from the internet. The Close function should be called after all the desired files have been loaded.</p>
           <p>The owl files can use the import attribute to import additional files. Imported files can be Github URL, Gitlab URL, raw URL or local path. In all cases, Ontologenius
             will try to identify a ROS package in the paths and will use your local package if it exists.</p>
+          <p>The OWL reader resolves scoped <code>xmlns</code> prefixes for supported RDF/XML elements and properties. For <code>rdf:about="#Dog"</code> or <code>rdf:ID="Dog"</code>, the namespace comes from <code>xml:base</code>, the ontology IRI, or the root default <code>xmlns</code>, in that order. Trailing <code>#</code> and <code>/</code> are removed from stored namespaces.</p>
+          <p>Concepts with the same bare name are merged. Namespace metadata is not generally recorded for references or Turtle input. Relative non-fragment IRIs, relative nested bases and slash-separated concept IRIs are not fully supported.</p>
           <p>Returns False if the service call fails.</p>
 
           <h3 class="fn" id="fadd"><span class="hidden_type">bool</span><a name="fadd"></a><span class="name">fadd</span>(self, file)</h3>

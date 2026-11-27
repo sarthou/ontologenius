@@ -693,6 +693,10 @@ if($ENV{ROS_VERSION} STREQUAL "2")
     ament_add_gtest(feature_deep_copy_test src/tests/CI/feature/feature_deep_copy_test.cpp)
     target_include_directories(feature_deep_copy_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
     target_link_libraries(feature_deep_copy_test gtest gtest_main pthread ontologenius_ontoGraphs_lib)
+
+    ament_add_gtest(feature_owl_namespace_test src/tests/CI/feature/feature_owl_namespace_test.cpp)
+    target_include_directories(feature_owl_namespace_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    target_link_libraries(feature_owl_namespace_test ontologenius_OntologyIO_lib)
   endif()
 endif()
 

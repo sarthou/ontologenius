@@ -58,7 +58,9 @@ namespace ontologenius {
 
     std::unordered_map<std::string, std::string> card_map_;
     std::string document_ns_;
+    std::unordered_map<const tinyxml2::XMLElement*, std::string> element_namespaces_;
 
+    bool prepareDocument(tinyxml2::XMLDocument& doc, const std::string& content, const std::string& name);
     void setDocumentNamespace(tinyxml2::XMLElement* rdf);
     std::string getNamespace(tinyxml2::XMLElement* elem) const;
     static std::string trimNamespace(std::string ns);
